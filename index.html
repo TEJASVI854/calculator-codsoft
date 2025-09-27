@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="./script.js">
+</head>
+<body>
+   <table border="2px"cellspacing="4px" rowspacing="4px">
+    <tr >
+        <td  colspan="4" id="colspan"></td>
+        
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>8</td>
+        <td>9</td>
+        <td>*</td>
+    </tr>
+     <tr>
+        
+        <td>4</td>
+        <td>5</td>
+        <td>6</td>
+        <td>-</td>
+    </tr>
+     <tr>
+        <td>1</td>
+        <td>2</td>
+        <td>3</td>
+        <td>+</td>
+    </tr>
+     <tr>
+        <td>%</td>
+        <td>0</td>
+        <td>.</td>
+        <td>=</td>
+    </tr>
+    
+   </table>
+   <style>
+    
+    #colspan{
+        height: 4rem;
+    }
+    body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f4f4f4;
+  font-family: Arial, sans-serif;
+}
+
+table {
+  border-collapse: collapse;
+  background: #222;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+}
+
+td {
+  width: 70px;
+  height: 70px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 22px;
+  cursor: pointer;
+  border: 1px solid #444;
+  color: #fff;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+td:hover {
+  background: #444;
+}
+
+#display {
+  height: 70px;
+  background: #000;
+  color: #0f0;
+  font-size: 28px;
+  text-align: right;
+  padding: 10px;
+  letter-spacing: 1px;
+}
+
+.operator {
+  background: #ff9500;
+}
+
+.operator:hover {
+  background: #e08900;
+}
+
+.clear {
+  background: #d9534f;
+}
+
+.clear:hover {
+  background: #c9302c;
+}
+
+
+    </style>
+    
+    <script>
+        let display = document.getElementById("");
+let current = "10";
+
+// Add value to display
+function press(value) {
+  if (current === "0") current = "10";
+  current += value;
+  display.textContent = current;
+}
+
+// Calculate the result
+function calculate() {
+  try {
+    current = eval(current).toString();  // evaluate expression
+    display.textContent = current;
+  } catch {
+    display.textContent = "Error";
+    current = "20";
+  }
+}
+
+// Clear display
+function clearDisplay() {
+  current = "";
+  display.textContent = "0";
+}
+
+    </script>
+</body>
+</html>
